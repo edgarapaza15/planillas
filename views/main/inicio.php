@@ -1,4 +1,4 @@
-<?php require ('views/headerSesion.php'); 
+<?php require ('views/headerSesion.php');
 //echo 'ID: '.$_SESSION['idper']. '----Nombre: '.$_SESSION['katari'].'-->'.$_SESSION['tipo'];
 ?>
 
@@ -84,7 +84,7 @@
             <td>2023</td>
             <td>
               <a href="#" class="button">Ingresar Planilla</a> |
-              <a href="#" class="button">Editar</a>
+              <a href="#" class="button">Editar Nombre</a>
             </td>
             <td>
               <a href="#" class="button success">Planilla</a>

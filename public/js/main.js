@@ -1,16 +1,13 @@
-<<<<<<< HEAD
 var host = "10.1.5.90";
 //console.log("funciona!!!");
 // agregar editar-> debe tener un filtro por fecha
 // al Ingresar, se muestre sus datos iniciales, y con el filtro se complete todo los demas datos
 // automaticamente
-=======
-var host = "localhost";
 var tipo = $("#tipo").val();
->>>>>>> 860c0ec5d69e66d8c0d40af5b7cf370f80e698a0
 var registrosPorPagina = 100;
 var paginaActual = 1;
 var paginasMostradas = 7;
+
 // TABLA: MUESTRA TODAS LAS PLANILLAS
 function table() {
   var inicio = (paginaActual - 1) * registrosPorPagina;
@@ -34,6 +31,7 @@ function table() {
                     <td>
                     <a href="http://${host}/planilla/main/renderPlanilla/${element.id}" class="button">Ingresar Planilla</a>
                     <a href="http://${host}/planilla/planillaDetalle/renderDetalle/${element.id}" class="button alert">Editar</a>
+                    <a href="http://${host}/planilla/planillaDetalle/ChangeNombre/${element.id}" class="button alert">Editar Nombre</a>
                     </td>
                     <td>
                     <a href="http://${host}/planilla/impresion/pdf/${element.id}" class="button success" target="_blank">Planilla</a>
@@ -58,7 +56,6 @@ function table() {
       }else{
         $("#datos").html(html);
       }
-      
       // Crear controles de paginación
       crearControlesPaginacion(datas);
     },
@@ -93,6 +90,9 @@ $("#mysearch, #mysearch1,#mysearch2,#mysearch3").keyup(function () {
                         <td>
                         <a href="http://${host}/planilla/main/renderPlanilla/${element.id}" class="button">Ingresar Planilla</a>
                         <a href="http://${host}/planilla/planillaDetalle/renderDetalle/${element.id}" class="button alert">Editar</a>
+                        </td>
+                        <td>
+                        <a href="http://${host}/planilla/planillaDetalle/ChangeNombre/${element.id}" class="button alert">Editar nombre</a>
                         </td>
                         <td>
                         <a href="http://${host}/planilla/impresion/pdf/${element.id}" class="button success" target="_blank">Planilla</a>

@@ -1,5 +1,5 @@
 <?php
-require_once 'fpdf.php';    
+require_once 'fpdf.php';
 
 class Impresion extends Controller
 {
@@ -8,13 +8,16 @@ class Impresion extends Controller
         parent::__construct();
     }
 
-     function pdf($param = null)
+    function pdf($param = null)
     {
         $id = $param[0];
         if ($id == null || $id == '')
         {
             $this->view->Render("main/inicio");
         }
+
+        # Calcular la suma total de dias
+        $suma_total = array();
 
         setlocale(LC_TIME, 'es_ES.UTF-8');
 
@@ -129,6 +132,7 @@ class Impresion extends Controller
             $pdf->Cell(15, 6, '      TOTAL DIAS: ' . $sum1, 'L', 0, 'L', $fill);
             $pdf->Ln();
             /* Limpiando el array*/
+            array_push($suma_total, $sum1);
             unset($dias1);
         }
 
@@ -193,6 +197,7 @@ class Impresion extends Controller
 
             $pdf->Cell(15, 6, '      TOTAL DIAS: ' . $stot1, 'L', 0, 'L', $fill);
             $pdf->Ln();
+            array_push($suma_total, $stot1);
             /* Limpiando el array*/
             unset($dias2);
         }
@@ -258,6 +263,7 @@ class Impresion extends Controller
             }
             $pdf->Cell(15, 6, '      TOTAL DIAS: ' . $sum3, 'L', 0, 'L', $fill);
             $pdf->Ln();
+            array_push($suma_total, $sum3);
             /* Limpiando el array*/
             unset($dias3);
         }
@@ -270,6 +276,13 @@ class Impresion extends Controller
 
         $pdf->Ln(10);
         #MultiCell(float w, float h, string txt [, mixed border [, string align [, boolean fill]]])
+
+        #####################################################################################################
+        ###########      RESUMEN
+        #####################################################################################################
+
+        $pdf->AddPage();
+        $pdf->Ln(10);
         $pdf->SetFont('Arial', 'B', 16);
         $pdf->Cell(280, 7, 'RESUMEN', 0, 0, 'C');
         $pdf->Ln();
@@ -280,12 +293,13 @@ class Impresion extends Controller
         $resum = $this->model->planillao($nombre, $ap, $am);
         $resum2 = $this->model->planillai($nombre, $ap, $am);
         $resum3 = $this->model->planillas($nombre, $ap, $am);
+        $resum4 = $this->model->planillas2($nombre, $ap, $am);
         // #echo "Inicio: ". $fechainicio[0];
         // #echo " Fin:". $fechafinal[count($fechafinal)-1];
          /* Llamando a Calculadora de Años meses y dias*/
 
         $muestra = $this->model->Calculadora($fechainicio[0], $fechafinal[count($fechafinal)-1], $id);
-        if($resum['trabajador'] === "E"){
+        if($resum3['trabajador'] === "E"){
             $tipoemleado = "Empleado";
         }else{
             $tipoemleado = "Obrero";
@@ -298,24 +312,43 @@ class Impresion extends Controller
         $timestamp2 = strtotime($fechafinal[count($fechafinal) - 1]);
         $fecInicio2 = strftime("%d de %B del %Y", $timestamp2);
 
-        // convierte texto a iso88591------------------------------
+        $sumu1 =0;
+        for($u=0; $u< count($suma_total);$u++)
+        {
+            $sumu1 = $sumu1 + $suma_total[$u];
+        }
+        #echo "Total de dias: " . $sumu1;
 
-        //$info = "De lo detallado de las paginas, se desprende que Don(ña):  " . $ap . " " . $am . ", " . $nombre . " ha prestado sus servicios al Estado desde " . $fecInicio1 . " hasta " . $fecInicio2 . " durante ".$muestra['anios']." años, ".$muestra['meses']." meses , ".ceil($muestra['dias'])." dias, en condicion de " . $tipoemleado . " con el cargo de " . $resum['cargo'] . " con una remuneración de:";
-        // INFO ZETA, MODO PRUEBA
+        $totalDias = $sumu1;
+
+        // Un año tiene 365 días
+        $años = floor($totalDias / 358);
+
+        // Restamos los días completos de los años para obtener los días restantes
+        $diasRestantes = $totalDias % 358;
+
+        // Un mes promedio tiene 30.44 días
+        $meses = floor($diasRestantes / 30.44);
+
+        // Restamos los días completos de los meses para obtener los días restantes
+        $dias = round($diasRestantes % 30.44);
+
+        #echo "$totalDias días son aproximadamente $años años, $meses meses y $dias días.";
         //$consultaFechas = $this->model->consultaFechas($nombre,$ap,$am);
         $date_inicio = new DateTime($consultaFechas['inicio']);
         $date_final = new DateTime($consultaFechas['final']);
-    
+
         // Calcular la diferencia
         $interval = $date_inicio->diff($date_final);
-    
+
+        // HALLANDO LA SUMA TOTAL:  rembasica,remunifi,ds276,remotros,muc, vet
+
         // Obtener los años, meses y días
         $aniosServicio = $interval->y;
         $mesesServicio = $interval->m;
         $diasServicio = $interval->d;
         $info = "De lo detallado de las paginas, se desprende que Don(ña):  " . $ap . " " . $am . ", " . $nombre . " ha prestado sus servicios al Estado desde " . $fecInicio1 . " hasta " . $fecInicio2 . " durante ".$aniosServicio." año(s), ".$mesesServicio." mes(es) , ".ceil($diasServicio)." dia(s), en condicion de " . $tipoemleado . " con el cargo de " . $resum['cargo'] . " con una remuneración de:";
-        // INFO ZETA END 
-
+        // INFO ZETA END
         // convierte texto a iso88591
         $ene = $this->utf8_to_iso88591($info);
         // se usa la variable $ene para mostrar la informacion
@@ -327,6 +360,7 @@ class Impresion extends Controller
         $pdf->Cell(100, 7, 'En Intis......................: ' . $resum2['bruto'], 0, 0, 'R');
         $pdf->Ln();
         $pdf->Cell(100, 7, 'En Nuevos Soles..................: ' . $resum3['bruto'], 0, 0, 'R');
+        $pdf->Cell(100, 7, 'En Nuevos Soles..................: ' . $resum4['bruto'] , 0, 0, 'R');
         $pdf->Ln();
         $pdf->MultiCell(270, 7, "Es cuanto CERTIFICA: La Unidad de Archivos y Liquidaciones de la Direccion Regional de Transportes, Comunicaciones, Vivienda y Construccion - Puno, tal como obran las copias de planillas en esta Unidad, se expide dicha Constancia Certificada de Pagos de Remuneraciones y Descuentos a solicitud del interesado para los fines que vea convenitente.:", 0, 'L');
 
@@ -336,6 +370,15 @@ class Impresion extends Controller
         $pdf->Cell(260, 7, "Puno, ". $fecActual, 0, 0, 'R');
 
         $pdf->Output();
+    }
+
+    function pdfFecha()
+    {
+        echo $this->view->d1;
+        echo $this->view->d2;
+        echo $this->view->d3;
+
+
     }
 
     // FUNCION PARA CONVERTIR A ISO-8859-1 Y USAR ENIE

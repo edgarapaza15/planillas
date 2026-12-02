@@ -1947,7 +1947,7 @@ class PDF extends FPDF
 	function Header()
     {
 
-        $this->Image('http://localhost/planilla/public/img/logo.png',10,6,30);
+        $this->Image('http://10.1.5.90/planilla/public/img/logo.png',10,6,30);
         // Arial bold 15
         $this->SetFont('Arial','B',10);
         // Move to the right
@@ -1967,6 +1967,38 @@ class PDF extends FPDF
         $fecInicio2 = strftime("%d de %B del %Y", $timestamp2);
 
         $this->Cell(20, 5, 'FECHA: ' . $fecInicio1 . ' hasta ' . $fecInicio2, 0, 1, 'L');
+
+        /* $cabece = array('Desde', 'Hasta', 'Dias', 'CARGO', 'BASICA', 'MUC', 'BET', 'REUNIF', 'D.S.276', 'OTROS', 'TOTAL REMU', '20530', '19990', 'AFP', 'IPSS', 'FONAVI');*/
+        // Colors, line width and bold font
+        $this->SetFillColor(200, 100, 100);
+        $this->SetTextColor(255);
+        $this->SetDrawColor(128, 0, 0);
+        $this->SetLineWidth(.3);
+        $this->SetFont('', 'B');
+        // Header
+        $w0 = array(16, 16, 8, 40, 15, 15, 15, 15, 15, 22, 22, 15, 15, 15, 15);
+
+        $this->SetFont('Arial', 'B', 9);
+		// Move to 8 cm to the right
+
+        $this->Cell(16, 7, 'Desde', 1, 0, 'L');
+        $this->Cell(16, 7, 'Hasta', 1, 0, 'L');
+        $this->Cell(8, 7, 'Dias', 1, 0, 'L');
+        $this->Cell(40, 7, 'Cargo', 1, 0, 'L');
+        $this->Cell(15, 7, 'BASICA', 1, 0, 'L');
+        $this->Cell(15, 7, 'MUC', 1, 0, 'L');
+        $this->Cell(15, 7, 'BET', 1, 0, 'L');
+        $this->Cell(15, 7, 'REUNIF', 1, 0, 'L');
+        $this->Cell(15, 7, 'D.S.276', 1, 0, 'L');
+        $this->Cell(22, 7, 'OTROS', 1, 0, 'L');
+        $this->Cell(22, 7, 'TOTAL REMU', 1, 0, 'L');
+        $this->Cell(15, 7, '20530', 1, 0, 'L');
+        $this->Cell(15, 7, '19990', 1, 0, 'L');
+        $this->Cell(15, 7, 'AFP', 1, 0, 'L');
+        $this->Cell(15, 7, 'IPSS', 1, 0, 'L');
+        $this->Cell(15, 7, 'FONAVI', 1, 0, 'L');
+        $this->Ln();
+
 
     }
 
@@ -2006,7 +2038,6 @@ class PDF extends FPDF
         }
     }
 
-
     // Better table
     function ImprovedTable($header, $data)
     {
@@ -2039,7 +2070,7 @@ class PDF extends FPDF
         $this->SetFont('', 'B');
         // Header
         $w = array(40, 35, 40, 45);
-        for ($i = 0; $i < count($header); $i++)
+        for ($i = 0; $i < count($header)-1; $i++)
             $this->Cell($w[$i], 7, $header[$i], 1, 0, 'C', true);
         $this->Ln();
         // Color and font restoration

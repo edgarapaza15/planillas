@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 /* Error: Undefined mixin.
  *    ,
  * 21 | /   @include breakpoint(small only) {
@@ -7,6 +8,8 @@
  * 25 | \   }
  *    '
  *   footer.scss 21:3  root stylesheet */
+=======
+>>>>>>> 169fe22e8e1174945030f7faa54c89a76446c090
 
 body::before {
   font-family: "Source Code Pro", "SF Mono", Monaco, Inconsolata, "Fira Mono",

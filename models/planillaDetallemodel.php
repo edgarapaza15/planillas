@@ -14,8 +14,8 @@ class PlanillaDetalleModel extends Model
   }
   public function GetPlanilla($nombres,$ap,$am,$mes,$anio)
   {
-    $sql = "SELECT * FROM planilla 
-    WHERE nombres = '$nombres' AND ap='$ap' AND am = '$am' 
+    $sql = "SELECT * FROM planilla
+    WHERE nombres = '$nombres' AND ap='$ap' AND am = '$am'
     AND MONTH(spdat1) = $mes AND YEAR(spdat1) = $anio;";
     $data = $this->conn->ConsultaArray($sql);
     return $data;
@@ -28,6 +28,11 @@ class PlanillaDetalleModel extends Model
   public function GetAllPlanilla($nombres,$ap,$am){
     $sql = "SELECT id, CONCAT(nombres,' ',ap,' ',am) AS nombres,cargo, spdat1 AS fecha_inicial, spdat2 AS fecha_final FROM planilla WHERE nombres = '$nombres' AND ap='$ap' AND am = '$am' ORDER BY spdat1 DESC;";
     $data = $this->conn->ConsultaCon($sql);
-    return $data;   
+    return $data;
+  }
+  public function UpdateNombre($nombre, $ap, $am, $idper){
+    $sql = "UPDATE planilla SET nombres = '$nombre', ap = '$ap', am = '$am' WHERE id = '$idper';";
+    $res = $this->conn->ConsultaSin($sql);
+    return $res;
   }
 }
