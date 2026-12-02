@@ -1,5 +1,4 @@
 <?php
-
 define('URL', 'http://10.1.5.90/planilla/');
 
 define('COMPANY', 'Planillas - DRTC');
