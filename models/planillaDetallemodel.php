@@ -8,7 +8,7 @@ class PlanillaDetalleModel extends Model
   }
   // Obtiene solo datos del personal
   public function GetPlanillaPersonal($id){
-    $sql = "SELECT id, nombres, ap, am FROM planilla WHERE id = '$id';";
+    $sql = "SELECT id_trabajador, nombres, ap, am FROM trabajadores WHERE id_trabajador = '$id';";
     $res = $this->conn->ConsultaArray($sql);
     return $res;
   }

@@ -19,10 +19,9 @@ class PlanillaDetalle extends Controller
         $this->view->Render('planillaDetalle/index');
     }
 
-    public function ChangeNombre($parant = null)
+    public function ChangeNombre($idpersonal)
     {
-        $id = $parant[0];
-        $data = $this->model->GetPlanillaPersonal($id);
+        $data = $this->model->GetPlanillaPersonal($idpersonal);
         $this->view->data = $data;
         $this->view->Render('planillaDetalle/name');
     }

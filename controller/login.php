@@ -32,7 +32,7 @@ class Login extends Controller
 						header('location: ' . constant('URL') . 'main/');
 						break;
 					case 1:
-						session_start();
+						//session_start();
 						$_SESSION['tipo'] = 'admin';
 						$_SESSION['katari'] = $data['personal'];
 						$_SESSION['idper'] = $data['idpersonal'];

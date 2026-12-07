@@ -1,0 +1,53 @@
+USE mtc;
+
+DROP TABLE IF EXISTS trabajadores;
+
+CREATE TABLE trabajadores (
+    id_trabajador INT AUTO_INCREMENT PRIMARY KEY,
+    nombres       VARCHAR(100) NOT NULL COLLATE utf8mb4_spanish_ci,
+    ap            VARCHAR(100) NOT NULL COLLATE utf8mb4_spanish_ci,
+    am            VARCHAR(100) NOT NULL COLLATE utf8mb4_spanish_ci,
+    UNIQUE KEY uq_trabajador (nombres, ap, am)
+) ENGINE=InnoDB
+  DEFAULT CHARSET=utf8mb4
+  COLLATE=utf8mb4_spanish_ci;
+
+INSERT INTO trabajadores (nombres, ap, am)
+SELECT DISTINCT nombres, ap, am
+FROM planilla
+WHERE nombres IS NOT NULL AND ap IS NOT NULL AND am IS NOT NULL;
+
+-- Agrega una nueva columna: id_trabajador en la tabla planilla
+ALTER TABLE planilla ADD COLUMN id_trabajador int AFTER id;
+
+-- Ahora el UPDATE funciona sin problemas
+UPDATE planilla p
+JOIN trabajadores t
+  ON  t.nombres = p.nombres
+  AND t.ap      = p.ap
+  AND t.am      = p.am
+SET p.id_trabajador = t.id_trabajador;
+
+
+-- Para separar los cargos en un tabla nueva
+CREATE TABLE IF NOT EXISTS cargos (
+    id_cargo      INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    nombre_cargo  VARCHAR(120) NOT NULL,
+    feccreate     DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id_cargo),
+    UNIQUE KEY uq_cargo_nombre (nombre_cargo)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
+
+
+-- ============================================================
+-- 3. Poblar catálogo de cargos con valores DISTINTOS
+--    (normalizamos espacios y mayúsculas)
+-- ============================================================
+INSERT INTO cargos (nombre_cargo)
+SELECT DISTINCT TRIM(cargo)
+FROM planilla
+WHERE cargo IS NOT NULL
+  AND TRIM(cargo) <> ''
+  AND TRIM(cargo) NOT LIKE '%�%'   -- excluye 'ALABA�IL' (caracter corrupto)
+ON DUPLICATE KEY UPDATE nombre_cargo = VALUES(nombre_cargo);
+

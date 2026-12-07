@@ -1,0 +1,14 @@
+MONEDAS
+0   I   O   S 
+  2 222 523 254 
+  I = INTIS
+  O = sol de oro
+  S = soles
+
+  Trabajador
+  E = empleado
+  O = obrero
+
+  Condiper (Condicion del personal)
+  A = 
+  P = permanente

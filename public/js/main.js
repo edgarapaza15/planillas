@@ -6,13 +6,15 @@ var host = "localhost";
 var registrosPorPagina = 100;
 var paginaActual = 1;
 var paginasMostradas = 7;
+
 // TABLA: MUESTRA TODAS LAS PLANILLAS
 function table() {
   var inicio = (paginaActual - 1) * registrosPorPagina;
   var fin = inicio + registrosPorPagina;
+  var i = 1;
   $.ajax({
     type: "GET",
-    url: `http://${host}/planilla/main/read`,
+    url: `http://${host}/planilla/main/listado`,
     success: function (response) {
       let datas = JSON.parse(response);
       var data = datas.slice(inicio, fin);
@@ -23,34 +25,26 @@ function table() {
                 <tr id="${element.id}">
                     <td>${element.id}</td>
                     <td>${element.nombres}</td>
-                    <td>${element.cargo}</td>
-                    <td>${element.fecha_inicial}</td>
-                    <td>${element.fecha_final}</td>
                     <td>
-                    <a href="http://${host}/planilla/main/renderPlanilla/${element.id}" class="button">Ingresar Planilla</a>
-                    <a href="http://${host}/planilla/planillaDetalle/renderDetalle/${element.id}" class="button alert">Editar</a>
-                    <a href="http://${host}/planilla/planillaDetalle/ChangeNombre/${element.id}" class="button alert">Editar Nombre</a>
+                      <a href="http://${host}/planilla/main/renderPlanilla/${element.id}" class="button">Ingresar Planilla</a>
+                      <a href="http://${host}/planilla/planillaDetalle/renderDetalle/${element.id}" class="button alert">Editar</a>
+                      <a href="http://${host}/planilla/planillaDetalle/ChangeNombre/${element.id}" class="button alert">Editar Nombre</a>
                     </td>
                     <td>
-                    <a href="http://${host}/planilla/impresion/pdf/${element.id}" class="button success" target="_blank">Planilla</a>
-
-                    <a href="http://${host}/planilla/impresion/fonavi/${element.id}" class="button warning" target="_blank">FONAVI</a>
+                      <a href="http://${host}/planilla/opciones/opt/${element.id}" class="button success">Planilla</a>
+                      <a href="http://${host}/planilla/impresion/fonavi/${element.id}" class="button warning" target="_blank">FONAVI</a>
                     </td>
                 </tr>`;
         html_viewer += `
                 <tr id="${element.id}">
                     <td>${element.id}</td>
                     <td>${element.nombres}</td>
-                    <td>${element.cargo}</td>
-                    <td>${element.fecha_inicial}</td>
-                    <td>${element.fecha_final}</td>
                     <td>
-                    <a href="http://${host}/planilla/impresion/pdf/${element.id}" class="button success" target="_blank">Planilla</a>
-
-                    <a href="http://${host}/planilla/impresion/fonavi/${element.id}" class="button warning" target="_blank">FONAVI</a>
+                      <a href="http://${host}/planilla/opciones/opt/${element.id}" class="button success">Planilla</a>
+                      <a href="http://${host}/planilla/impresion/fonavi/${element.id}" class="button warning" target="_blank">FONAVI</a>
                     </td>
                 </tr>`;
-      });
+      i++;});
       if(tipo=="viewer"){
         $("#datos").html(html_viewer);
       }else{
@@ -65,6 +59,8 @@ function table() {
     },
   });
 }
+
+
 // BUSCADOR: BUSCA COICIDENCIAS DE TEXTO, POR: nombres, y , apellido paterno
 $("#mysearch, #mysearch1,#mysearch2,#mysearch3").keyup(function () {
   var nombres = $("#mysearch").val();
@@ -85,31 +81,23 @@ $("#mysearch, #mysearch1,#mysearch2,#mysearch3").keyup(function () {
                     <tr>
                         <td>${element.id}</td>
                         <td>${element.nombres}</td>
-                        <td>${element.cargo}</td>
-                        <td>${element.fecha_inicial}</td>
-                        <td>${element.fecha_final}</td>
                         <td>
-                        <a href="http://${host}/planilla/main/renderPlanilla/${element.id}" class="button">Ingresar Planilla</a>
-                        <a href="http://${host}/planilla/planillaDetalle/renderDetalle/${element.id}" class="button alert">Editar</a>
-                        <a href="http://${host}/planilla/planillaDetalle/ChangeNombre/${element.id}" class="button alert">Editar nombre</a>
+                          <a href="http://${host}/planilla/main/renderPlanilla/${element.id}" class="button">Ingresar Planilla</a>
+                          <a href="http://${host}/planilla/planillaDetalle/renderDetalle/${element.id}" class="button alert">Editar</a>
+                          <a href="http://${host}/planilla/planillaDetalle/ChangeNombre/${element.id}" class="button alert">Editar nombre</a>
                         </td>
                         <td>
-                        <a href="http://${host}/planilla/impresion/pdf/${element.id}" class="button success" target="_blank">Planilla</a>
-
-                        <a href="http://${host}/planilla/impresion/fonavi/${element.id}" class="button warning" target="_blank">FONAVI</a>
+                          <a href="http://${host}/planilla/opciones/opt/${element.id}" class="button success">Planilla</a>
+                          <a href="http://${host}/planilla/impresion/fonavi/${element.id}" class="button warning" target="_blank">FONAVI</a>
                         </td>
                     </tr>`;
         html_viewer += `
                     <tr>
                         <td>${element.id}</td>
                         <td>${element.nombres}</td>
-                        <td>${element.cargo}</td>
-                        <td>${element.fecha_inicial}</td>
-                        <td>${element.fecha_final}</td>
                         <td>
-                        <a href="http://${host}/planilla/impresion/pdf/${element.id}" class="button success" target="_blank">Planilla</a>
-
-                        <a href="http://${host}/planilla/impresion/fonavi/${element.id}" class="button warning" target="_blank">FONAVI</a>
+                          <a href="http://${host}/planilla/opciones/opt/${element.id}" class="button success">Planilla</a>
+                          <a href="http://${host}/planilla/impresion/fonavi/${element.id}" class="button warning" target="_blank">FONAVI</a>
                         </td>
                     </tr>`;
       });

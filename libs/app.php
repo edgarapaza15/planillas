@@ -5,101 +5,84 @@ class App
 {
   function __construct()
   {
-    #echo "<p>Nueva APP</p>";
-
-    $url = $_GET['url'];
+    //echo "<p>Nueva APP</p>";
+    $url = isset($_GET['url']) ? $_GET['url'] : '';
     $url = rtrim($url, '/');
     $url = explode('/', $url);
+    
+    // Verificar si el usuario está autenticado (sesión activa)
+    $isAuthenticated = isset($_SESSION['katari']) && !empty($_SESSION['katari']);
 
-    if ($_SESSION['katari']) {
-      #echo "Inicio de session";
-
+    if ($isAuthenticated) {
+      //echo "Session iniciada";
       if (empty($url[0])) {
-
-        $archivoController = "controller/login.php";
+        $archivoController = "controller/main.php";
         require_once $archivoController;
-        $controller = new Login;
-        $controller->loadModel('login');
+        $controller = new Main();
+        $controller->loadModel('main');
         $controller->render();
         return false;
       }
 
       #echo "con parametros";
       $archivoController = "controller/" . $url[0] . ".php";
-
       if (file_exists($archivoController)) {
-        #echo "Si existe";
+        //echo "Si existe";
         require_once $archivoController;
         $controller = new $url[0];
         $controller->loadModel($url[0]);
 
-        # numero de elementos del arreglo
-        $nparam = sizeof($url);
+        if (!empty($url[1])) {
+                //echo "Metodo:".$url[1];
+                $nparam = count($url);
 
-        if ($nparam > 1) {
-          if ($nparam > 2) {
-            $param = [];
-            for ($i = 2; $i < $nparam; $i++) {
-              array_push($param, $url[$i]);
-            }
-            $controller->{$url[1]}($param);
-          } else {
-            $controller->{$url[1]}();
-          }
+                if ($nparam > 2) {
+                    $param = array();
+                    for ($i = 2; $i < $nparam; $i++) {
+                        array_push($param, $url[$i]);
+                    }
+                    //var_dump($param);
+                    $controller->{$url[1]}($param[0]);
+                } else {
+                    //echo "no hay parametros";
+                    $controller->{$url[1]}();   
+                }
         } else {
+          //echo "Sin Metodo";
           $controller->render();
         }
       } else {
-        #echo "no existe";
+        //echo "no existe";
         require "controller/error.php";
         $controller = new ErrorGeneral();
         $controller->render();
       }
-    } else {
-      #echo "No se ha logueado";
-
-      // if (empty($url[0])) {
-      //   #echo "URL vacia";
-      //   $archivoController = "controller/login.php";
-      //   require_once $archivoController;
-      //   $controller = new Login;
-      //   $controller->loadModel('main');
-      //   $controller->render();
-      //   return false;
-      // }
-
-      // ZETA CAMBIO----------------para que redireccione a inicio====
+    }else{
+      //echo "NO AUTENTICADO";
+      #echo "Session NO iniciada";
       if (empty($url[0])) {
         #echo "URL vacia";
-        $archivoController = "controller/inicio.php";
+        $archivoController = "controller/login.php";
         require_once $archivoController;
-        $controller = new Inicio;
-        $controller->loadModel('main');
+        $controller = new Login();
+        $controller->loadModel('login');
         $controller->render();
         return false;
       }
-      if (isset($url[1]) && $url[1] == "login") {
-        $archivoController = "controller/login.php";
-        require_once $archivoController;
-        $controller = new Login;
-        $controller->loadModel('login');
-        $controller->render();
-      }
-      // ZETA CAMBIO-END---------------
+      
       #echo "Segundo: ".$url[1];
       if (isset($url[1]) && $url[1] == "user") {
-
         $archivoController = "controller/login.php";
         require_once $archivoController;
         $controller = new Login;
         $controller->loadModel('login');
         $controller->user();
-        $controller->render();
+        //$controller->render();
       } else {
         #echo "nada";
-
         header("location: " . constant('URL'));
       }
+      
     }
   }
 }

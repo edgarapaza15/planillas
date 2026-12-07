@@ -8,21 +8,24 @@ class Main extends Controller
 		parent::__construct();
 	}
 
-	function render()
-	{
+	function render()	{
 		$this->view->Render('main/index');
 	}
-	function inicio()
-	{
+
+	function inicio()	{
+    $trabajadores = $this->model->newListado();
+    var_dump($trabajadores);
 		$this->view->Render('main/inicio');
 	}
-	public function renderPlanilla($param = null){
+
+	public function renderPlanilla($param = null) {
 		$id = $param[0];
 		$data = $this->model->GetPlanilla($id);
 		$this->view->data = $data;
 		$this->view->Render('planilla/index');
 	}
-	public function read(){
+
+	public function read() {
 		$data = $this->model->Read();
 		$json = array();
 		while($row = mysqli_fetch_array($data)){
@@ -36,7 +39,8 @@ class Main extends Controller
 		}
 		echo json_encode($json);
 	}
-	public function search(){
+
+	public function search() {
 		$nombres = $_POST['nombres'];
 		$ap = $_POST['ap'];
 		$am = $_POST['am'];
@@ -53,5 +57,17 @@ class Main extends Controller
 			);	
 		}
 		echo json_encode($json);
-	}	
+	}
+
+  public function listado() {
+    $data = $this->model->newListado();
+    $json = array();
+    while($row = $data->fetch_array(MYSQLI_ASSOC)){
+      $json[] = array(
+        'id' => $row['id_trabajador'],
+        'nombres' => $row['nombres'],
+      );
+    }
+    echo json_encode($json);
+  }	
 }
