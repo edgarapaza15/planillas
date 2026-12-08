@@ -1,4 +1,6 @@
-var host = "localhost";
+var host = "10.1.5.90";
+//console.log($("#apellidom").val())
+// SUMA Y RESTA DE LOS CAMPOS
 //console.log($("#apellidom").val())
 // SUMA Y RESTA DE LOS CAMPOS
 //console.log($("#apellidom").val())

@@ -3,7 +3,7 @@ define('URL', 'http://localhost/planilla/');
 
 define('COMPANY', 'Planillas - DRTC');
 define('HOST', 'localhost');
-define('USER', 'usuario');
+define('USER', 'archivo');
 define('DB', 'mtc');
 define('PASSWORD', 'archivo123$');
 define('CHATSET', 'utf8');

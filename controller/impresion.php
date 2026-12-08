@@ -121,6 +121,10 @@ class Impresion extends Controller
         // Header
         $w0 = array(16, 16, 8, 40, 15, 15, 15, 15, 15, 22, 22, 15, 15, 15, 15);
 
+        for ($h1 = 0; $h1 < count($header); $h1++) {
+            $pdf->Cell($w0[$h1], 7, $header[$h1], 1, 0, 'C', true);
+        }
+        $pdf->Ln();
         // Color and font restoration
         $pdf->SetFillColor(224, 235, 255);
         $pdf->SetTextColor(0);
@@ -361,16 +365,51 @@ class Impresion extends Controller
         }else{
             $tipoemleado = "Obrero";
         }
-    
+
+        setlocale(LC_TIME, 'es_ES.UTF-8');
+        $timestamp1 = strtotime($fechainicio[0]);
+        $fecInicio1 = strftime("%d de %B del %Y", $timestamp1);
+
+        $timestamp2 = strtotime($fechafinal[count($fechafinal) - 1]);
+        $fecInicio2 = strftime("%d de %B del %Y", $timestamp2);
+
+        $sumu1 =0;
+        for($u=0; $u< count($suma_total);$u++)
+        {
+            $sumu1 = $sumu1 + $suma_total[$u];
+        }
+        #echo "Total de dias: " . $sumu1;
+
+        $totalDias = $sumu1;
+
+        // Un año tiene 365 días
+        $años = floor($totalDias / 358);
+
+        // Restamos los días completos de los años para obtener los días restantes
+        $diasRestantes = $totalDias % 358;
+
+        // Un mes promedio tiene 30.44 días
+        $meses = floor($diasRestantes / 30.44);
+
+        // Restamos los días completos de los meses para obtener los días restantes
+        $dias = round($diasRestantes % 30.44);
+
+        #echo "$totalDias días son aproximadamente $años años, $meses meses y $dias días.";
+        //$consultaFechas = $this->model->consultaFechas($nombre,$ap,$am);
+        $date_inicio = new DateTime($consultaFechas['inicio']);
+        $date_final = new DateTime($consultaFechas['final']);
+
         // Calcular la diferencia
         $resultado = $this->calcularDiferenciaFechas($fechainicio[0], $fechafinal[count($fechafinal)-1]);
 
         // HALLANDO LA SUMA TOTAL:  rembasica,remunifi,ds276,remotros,muc, vet
 
-        
-        $info = "De lo detallado de las paginas, se desprende que Don(ña):  " . $ap . " " . $am . ", " . $nombre . " ha prestado sus servicios al Estado desde " . date('d/m/Y', strtotime($consultaFechas['inicio']))  . " hasta " . date('d/m/Y', strtotime($consultaFechas['final'])) . " durante ".$resultado['anios']." años, ".$resultado['meses']." meses y ". $resultado['dias'] ." dia(s), en condicion de " . $tipoemleado . " con el cargo de " . $resum3['cargo'] . " con una remuneración de:";
-        //echo $info;
-
+        // Obtener los años, meses y días
+        $aniosServicio = $interval->y;
+        $mesesServicio = $interval->m;
+        $diasServicio = $interval->d;
+        $info = "De lo detallado de las paginas, se desprende que Don(ña):  " . $ap . " " . $am . ", " . $nombre . " ha prestado sus servicios al Estado desde " . $fecInicio1 . " hasta " . $fecInicio2 . " durante ".$aniosServicio." año(s), ".$mesesServicio." mes(es) , ".ceil($diasServicio)." dia(s), en condicion de " . $tipoemleado . " con el cargo de " . $resum['cargo'] . " con una remuneración de:";
+        // INFO ZETA END
         // convierte texto a iso88591
         $ene = $this->utf8_to_iso88591($info);
         // se usa la variable $ene para mostrar la informacion
@@ -381,6 +420,7 @@ class Impresion extends Controller
         $pdf->Ln();
         $pdf->Cell(100, 7, 'En Intis......................: ' . $resum2['bruto'], 0, 0, 'R');
         $pdf->Ln();
+        $pdf->Cell(100, 7, 'En Nuevos Soles..................: ' . $resum3['bruto'], 0, 0, 'R');
         $pdf->Cell(100, 7, 'En Nuevos Soles..................: ' . $resum4['bruto'] , 0, 0, 'R');
         $pdf->Ln();
         $pdf->MultiCell(270, 7, "Es cuanto CERTIFICA: La Unidad de Archivos y Liquidaciones de la Direccion Regional de Transportes, Comunicaciones, Vivienda y Construccion - Puno, tal como obran las copias de planillas en esta Unidad, se expide dicha Constancia Certificada de Pagos de Remuneraciones y Descuentos a solicitud del interesado para los fines que vea convenitente.:", 0, 'L');
