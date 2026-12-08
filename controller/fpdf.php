@@ -1968,7 +1968,7 @@ class PDF extends FPDF
 
         $this->Cell(20, 5, 'FECHA: ' . $fecInicio1 . ' hasta ' . $fecInicio2, 0, 1, 'L');
 
-       /* $cabece = array('Desde', 'Hasta', 'Dias', 'CARGO', 'BASICA', 'MUC', 'BET', 'REUNIF', 'D.S.276', 'OTROS', 'TOTAL REMU', '20530', '19990', 'AFP', 'IPSS', 'FONAVI');
+        /* $cabece = array('Desde', 'Hasta', 'Dias', 'CARGO', 'BASICA', 'MUC', 'BET', 'REUNIF', 'D.S.276', 'OTROS', 'TOTAL REMU', '20530', '19990', 'AFP', 'IPSS', 'FONAVI');*/
         // Colors, line width and bold font
         $this->SetFillColor(200, 100, 100);
         $this->SetTextColor(255);
@@ -1976,7 +1976,7 @@ class PDF extends FPDF
         $this->SetLineWidth(.3);
         $this->SetFont('', 'B');
         // Header
-        $w0 = array(16, 16, 8, 40, 15, 15, 15, 15, 15, 22, 22, 15, 15, 15, 15);*/
+        $w0 = array(16, 16, 8, 40, 15, 15, 15, 15, 15, 22, 22, 15, 15, 15, 15);
 
         $this->SetFont('Arial', 'B', 9);
 		// Move to 8 cm to the right
@@ -2090,8 +2090,6 @@ class PDF extends FPDF
         // Closing line
         $this->Cell(array_sum($w), 0, '', 'T');
     }
-
-
 }
 class Fonavi extends FPDF
 {

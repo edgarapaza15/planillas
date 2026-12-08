@@ -5,7 +5,3 @@ FROM (planilla p join (select planilla.nombres AS nombres,planilla.ap AS ap,plan
 	AS fecha_inicial,
 	max(planilla.spdat1) AS fecha_final FROM planilla group by planilla.nombres, planilla.ap,planilla.am) subconsulta
 on (p.nombres = subconsulta.nombres and p.ap = subconsulta.ap and p.am = subconsulta.am and p.spdat1 = subconsulta.fecha_final));
-
-
-CREATE VIEW listado1 AS
-SELECT p.id, (SELECT CONCAT(t.nombres,' ',t.ap,' ',t.am) AS nombre FROM trabajadores AS t WHERE t.id_trabajador = p.id_trabajador) AS nombre, p.cargo, p.spdat1 AS fecha_inicial, p.spdat2 AS fecha_final FROM planilla AS p;

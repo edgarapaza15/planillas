@@ -67,7 +67,7 @@ class ImpresionModel extends Model
 
 	function planillas($nombre,$ap,$am)
 	{
-		$sql ="SELECT spdat1, spdat2,cargo,trabajador, rembasica,remunifi,ds276,remotros,muc, vet, format(sum(rembasica +remunifi+ds276+remotros),2) as bruto
+		$sql ="SELECT spdat1, spdat2,cargo,trabajador, rembasica,remunifi,ds276,remotros,muc, vet
 		FROM planilla
 		WHERE moneda = 'S' AND ap = '$ap' AND am='$am' AND nombres ='$nombre' ORDER BY spdat2 DESC;";
 		$data = $this->conn->ConsultaArray($sql);
