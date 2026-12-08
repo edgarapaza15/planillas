@@ -44,7 +44,6 @@
         </div>
         <div class="cell large-4 text-center">
           <p class="lead">
-
           </p>
         </div>
       </div>
@@ -56,3 +55,4 @@
     </div>
   </div>
   <!-- /Navigation -->
+

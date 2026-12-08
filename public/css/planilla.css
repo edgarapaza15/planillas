@@ -33,7 +33,10 @@ h3 {
 label {
     font-size: 1.25rem !important;
     color: var(--blue-950);
+<<<<<<< HEAD
+=======
     text-align: right;
+>>>>>>> 169fe22e8e1174945030f7faa54c89a76446c090
     padding-right: 1rem;/*Eliminar esta linea para alinear a la izquierda*/
 }
 span{

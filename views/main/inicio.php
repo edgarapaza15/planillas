@@ -1,7 +1,6 @@
-<?php require ('views/headerSesion.php'); 
+<?php require ('views/headerSesion.php');
 //echo 'ID: '.$_SESSION['idper']. '----Nombre: '.$_SESSION['katari'].'-->'.$_SESSION['tipo'];
 ?>
-<script src="<?php echo URL . 'public/js/main.js'; ?>"></script>
 
 <link rel="stylesheet" href="<?php echo constant('URL'); ?>public/css/buscar.css">
 <input type="text" name="tipo" id="tipo" value="<?php echo $_SESSION['tipo']?>" hidden style="display: none;">
@@ -56,8 +55,6 @@
       </div>
     </div>
   </div>
-
-
   <div class="grid-x">
     <div class="cell large-12">
       <div class="cell">
@@ -70,6 +67,8 @@
             <th class="text-center">Num</th>
             <th class="text-center">Nombre y apellidos</th>
             <th class="text-center">Cargo</th>
+            <th>Fecha Inicio</th>
+            <th>Fecha Final</th>
             <?php if($_SESSION['tipo']!='viewer'){?>
             <th class="text-center">Ingreso</th>
             <?php }?>
@@ -78,14 +77,13 @@
         </thead>
         <tbody id="datos">
           <tr>
-            <td>-</td>
-            <td>-</td>
-            <td>-</td>
-            <td>-</td>
-            <td>-</td>
+            <td>1</td>
+            <td>Juan Carlos Tolima Cruz</td>
+            <td>Tec. Admin III</td>
+            <td>1978</td>
+            <td>2023</td>
             <td>
               <a href="#" class="button">Ingresar Planilla</a> |
-              <a href="#" class="button">Editar</a>
               <a href="#" class="button">Editar Nombre</a>
             </td>
             <td>
@@ -99,5 +97,5 @@
     </div>
   </div>
 </div>
-
+<script src="<?php echo constant('URL') . 'public/js/main.js'; ?>"></script>
 <?php require ('views/footer.php'); ?>

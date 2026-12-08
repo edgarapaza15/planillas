@@ -1,5 +1,8 @@
 @font-face {
+<<<<<<< HEAD
+=======
 }*/
+>>>>>>> 169fe22e8e1174945030f7faa54c89a76446c090
     font-family: 'RobotoSlab';
     src: url('../fonts/Roboto_Slab/RobotoSlab-SemiBold.ttf') format('ttf');
     font-style: normal;
@@ -8,6 +11,20 @@
 
 /*body { font-family: "RobotoSlab", sans-serif; }*/
 body { font-family: "RobotoSlab", sans-serif; }
+<<<<<<< HEAD
+/*@font-face {
+  font-family: 'RobotoSlab';
+  src: url('../fonts/Roboto_Slab/RobotoSlab-SemiBold.ttf') format('ttf'),
+  src: url('../fonts/Roboto_Slab/RobotoSlab-Light.ttf') format('ttf'),
+  src: url('../fonts/Roboto_Slab/RobotoSlab-Bold.ttf') format('ttf'),
+    url('../fonts/Roboto_Slab/RobotoSlab-Bold.ttf') format('ttf');
+  font-style: normal;
+  font-weight: 400;
+}*/
+*{
+    font-family: "RobotoSlab", sans-serif;
+}
+=======
 *{
     font-family: "RobotoSlab", sans-serif;
 }
@@ -36,3 +53,4 @@ body { font-family: "RobotoSlab", sans-serif; }
     color: #3E63AF;
 
 }
+>>>>>>> 169fe22e8e1174945030f7faa54c89a76446c090

@@ -1,6 +1,8 @@
 var host = "localhost";
 //console.log($("#apellidom").val())
 // SUMA Y RESTA DE LOS CAMPOS
+//console.log($("#apellidom").val())
+// SUMA Y RESTA DE LOS CAMPOS
 $("#totalRemu").on("input", function () {
   // OBTENEMOS LA FECHA SELECCIONADA CONVERTIDA A DATE
   var fechaSeleccionada = new Date($("#fechaI").val());
