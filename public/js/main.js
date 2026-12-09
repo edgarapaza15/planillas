@@ -1,8 +1,7 @@
-var host = "10.1.5.90";
+var host = "localhost";
+
 //console.log("funciona!!!");
-// agregar editar-> debe tener un filtro por fecha
-// al Ingresar, se muestre sus datos iniciales, y con el filtro se complete todo los demas datos
-// automaticamente
+
 var tipo = $("#tipo").val();
 var registrosPorPagina = 100;
 var paginaActual = 1;

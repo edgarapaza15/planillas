@@ -1,10 +1,5 @@
-var host = "10.1.5.90";
-//console.log($("#apellidom").val())
-// SUMA Y RESTA DE LOS CAMPOS
-//console.log($("#apellidom").val())
-// SUMA Y RESTA DE LOS CAMPOS
-//console.log($("#apellidom").val())
-// SUMA Y RESTA DE LOS CAMPOS
+var host = "localhost";
+
 $("#totalRemu").on("input", function () {
   // OBTENEMOS LA FECHA SELECCIONADA CONVERTIDA A DATE
   var fechaSeleccionada = new Date($("#fechaI").val());

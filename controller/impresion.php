@@ -3,7 +3,7 @@ require_once 'fpdf.php';
 
 class Impresion extends Controller
 {
-  
+
   private $totalDiasGlobal = 0;
   private $suma_total      = [];
   private $detalle_anual   = [];
@@ -18,7 +18,7 @@ class Impresion extends Controller
     // ## CALCULO DE FECHAS POR CODIGO PARA PERSONAL NOMBRADO
     // #########################################################
     function calcularDiferenciaFechas($fechaInicio, $fechaFin) {
-          
+
       $ini = new DateTime($fechaInicio);
       $fin = new DateTime($fechaFin);
 
@@ -60,10 +60,10 @@ class Impresion extends Controller
           'meses' => $mF - $mI,
           'dias'  => $dF - $dI,
       ];
-      
+
     }
 
-    
+
 
     function pdf($param = null)
     {
@@ -190,7 +190,7 @@ class Impresion extends Controller
             $pdf->Ln();
             /* Limpiando el array*/
             array_push($suma_total, $sum1);
-            
+
             unset($dias1);
         }
 
@@ -344,7 +344,7 @@ class Impresion extends Controller
         $pdf->SetFont('Arial', 'B', 16);
         $pdf->Cell(280, 7, 'RESUMEN', 0, 0, 'C');
         $pdf->Ln();
-       
+
         $pdf->SetFont('Arial', '', 12);
         $pdf->Ln();
 
@@ -356,10 +356,10 @@ class Impresion extends Controller
         //echo " Fin:". $fechafinal[count($fechafinal)-1];
          /* Llamando a Calculadora de Años meses y dias*/
 
-        
+
 
         //$muestra = $this->model->Calculadora($fechainicio[0], $fechafinal[count($fechafinal)-1], $id);
-        
+
         if($resum3['trabajador'] === "E"){
             $tipoemleado = "Empleado";
         }else{
@@ -433,7 +433,7 @@ class Impresion extends Controller
         $pdf->Output();
     }
 
-    
+
     function pdfFecha()
     {
         echo $this->view->d1;
