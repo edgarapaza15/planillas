@@ -4,6 +4,7 @@ class View
 {
   public $mensaje;
   public $data;
+  public $info;
   public $d1;
   public $d2;
   public $d3;

@@ -11,17 +11,17 @@ class PlanillaDetalle extends Controller
     {
         $this->view->Render('planillaDetalle/index');
     }
-    public function renderDetalle($parant = null)
+    public function renderDetalle($param = null)
     {
-        $id = $parant[0];
+        $id = $param[0];
         $data = $this->model->GetPlanillaPersonal($id);
         $this->view->data = $data;
         $this->view->Render('planillaDetalle/index');
     }
 
-    public function ChangeNombre($parant = null)
+    public function ChangeNombre($param = null)
     {
-        $id = $parant[0];
+        $id = $param[0];
         $data = $this->model->GetPlanillaPersonal($id);
         $this->view->data = $data;
         $this->view->Render('planillaDetalle/name');

@@ -420,7 +420,6 @@ class Impresion extends Controller
         $pdf->Ln();
         $pdf->Cell(100, 7, 'En Intis......................: ' . $resum2['bruto'], 0, 0, 'R');
         $pdf->Ln();
-        $pdf->Cell(100, 7, 'En Nuevos Soles..................: ' . $resum3['bruto'], 0, 0, 'R');
         $pdf->Cell(100, 7, 'En Nuevos Soles..................: ' . $resum4['bruto'] , 0, 0, 'R');
         $pdf->Ln();
         $pdf->MultiCell(270, 7, "Es cuanto CERTIFICA: La Unidad de Archivos y Liquidaciones de la Direccion Regional de Transportes, Comunicaciones, Vivienda y Construccion - Puno, tal como obran las copias de planillas en esta Unidad, se expide dicha Constancia Certificada de Pagos de Remuneraciones y Descuentos a solicitud del interesado para los fines que vea convenitente.:", 0, 'L');
