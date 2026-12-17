@@ -1,4 +1,4 @@
-<?php require ('views/header.php');?>
+<?php require ('views/headerSesion.php'); ?>
 
 <style>
   * { box-sizing: border-box; }
@@ -216,7 +216,7 @@
                 <table>
                   <tr>
                     <th>Cargo</th>
-                    <td><input type="text" name="cargo" id="cargo"></td>
+                    <td></td>
                     <th></th>
                   </tr>
                 </table>
