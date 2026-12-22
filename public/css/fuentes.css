@@ -1,0 +1,82 @@
+/* Letras legibles guardadas en public/fonts/legibles/ (funcionan sin internet) */
+
+/* OPCIÓN 1: Atkinson Hyperlegible */
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("../fonts/legibles/atkinson-hyperlegible-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("../fonts/legibles/atkinson-hyperlegible-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* OPCIÓN 2: Noto Sans */
+@font-face {
+  font-family: "Noto Sans";
+  src: url("../fonts/legibles/noto-sans-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans";
+  src: url("../fonts/legibles/noto-sans-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* OPCIÓN 3: Andika */
+@font-face {
+  font-family: "Andika";
+  src: url("../fonts/legibles/andika-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Andika";
+  src: url("../fonts/legibles/andika-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ELIGE AQUÍ: deja activa una sola línea --letra */
+:root {
+  --letra: "Atkinson Hyperlegible", Verdana, Arial, sans-serif;
+  /* --letra: "Noto Sans", Verdana, Arial, sans-serif; */
+  /* --letra: "Andika", Verdana, Arial, sans-serif; */
+}
+
+/* Tamaño general: 112.5% = 18px. Para letra más grande: 125% = 20px */
+html {
+  font-size: 112.5%;
+}
+
+/* !important hace falta porque las vistas ya definen otra letra */
+body,
+h1, h2, h3, h4, h5, h6,
+input, select, textarea, button, .button {
+  font-family: var(--letra) !important;
+}
+
+body {
+  line-height: 1.6;
+}
+
+/* Cajas de texto y botones del mismo tamaño que el resto */
+input, select, textarea, button {
+  font-size: 1rem;
+}
+
+/* Números de las tablas con el mismo ancho, para que las columnas cuadren */
+table {
+  font-variant-numeric: tabular-nums;
+}

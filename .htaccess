@@ -8,3 +8,9 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-l
 
 RewriteRule ^(.+)$ index.php?url=$1 [QSA,L]
+
+RedirectMatch 404 /\.git
+<FilesMatch "\.(txt|sql|xlsx|md|lock|json)$">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 ^/planilla/(doc|config|libs|models|controller|views)/

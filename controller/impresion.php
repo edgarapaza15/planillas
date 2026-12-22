@@ -1,6 +1,82 @@
 <?php
 require_once 'fpdf.php';
 
+class PDF extends FPDF
+{
+  var $mostrar_cabecera_tabla = false;
+
+  function Header()
+    {
+
+        $this->Image('http://localhost/planilla/public/img/logo.png',10,6,30);
+
+        // Arial bold 15
+        $this->SetFont('Arial','B',10);
+        // Move to the right
+        $this->Cell(1);
+        // Title
+        $this->Cell(260, 5, 'DIRECCION REGIONAL DE TRANSPORTES, COMUNICACIONES, VIVIENDA Y CONSTRUCCION -  PUNO', 0, 1, 'C');
+        $this->Cell(260, 5, 'CONSTANCIA CERTIFICADA DE PAGOS DE REMUNERACIONES Y DESCUENTOS DE ACUERDO A LAS PLANILLAS', 0, 1, 'C');
+        $this->Cell(260, 5, 'UNICAS DE PAGO DE REMUNERACIONES CONSTA LOS SERVICIOS PRESTADOS', 0, 1, 'C');
+        $this->Cell(20, 5, iconv('UTF-8', 'ISO-8859-1//TRANSLIT', "Don(ña): " .$this->minombre) , 0, 1, 'L');
+
+        /*  conversion de la fecha*/
+        setlocale(LC_TIME, 'es_ES.UTF-8');
+        $timestamp1 = strtotime($this->fechaInicial);
+        $fecInicio1 = strftime("%d de %B del %Y", $timestamp1);
+
+        $timestamp2 = strtotime($this->fechaFinal);
+        $fecInicio2 = strftime("%d de %B del %Y", $timestamp2);
+
+        $this->Cell(20, 5, 'FECHA: ' . $fecInicio1 . ' hasta ' . $fecInicio2, 0, 1, 'L');
+
+        /* $cabece = array('Desde', 'Hasta', 'Dias', 'CARGO', 'BASICA', 'MUC', 'BET', 'REUNIF', 'D.S.276', 'OTROS', 'TOTAL REMU', '20530', '19990', 'AFP', 'IPSS', 'FONAVI');*/
+        // Colors, line width and bold font
+        $this->SetFillColor(200, 100, 100);
+        $this->SetTextColor(255);
+        $this->SetDrawColor(128, 0, 0);
+        $this->SetLineWidth(.3);
+        $this->SetFont('', 'B');
+        // Header
+        $w0 = array(16, 16, 8, 40, 15, 15, 15, 15, 15, 22, 22, 15, 15, 15, 15);
+
+        $this->SetFont('Arial', 'B', 9);
+    // Move to 8 cm to the right
+
+        $this->Cell(16, 7, 'Desde', 1, 0, 'L');
+        $this->Cell(16, 7, 'Hasta', 1, 0, 'L');
+        $this->Cell(8, 7, 'Dias', 1, 0, 'L');
+        $this->Cell(40, 7, 'Cargo', 1, 0, 'L');
+        $this->Cell(15, 7, 'BASICA', 1, 0, 'L');
+        $this->Cell(15, 7, 'MUC', 1, 0, 'L');
+        $this->Cell(15, 7, 'BET', 1, 0, 'L');
+        $this->Cell(15, 7, 'REUNIF', 1, 0, 'L');
+        $this->Cell(15, 7, 'D.S.276', 1, 0, 'L');
+        $this->Cell(22, 7, 'OTROS', 1, 0, 'L');
+        $this->Cell(22, 7, 'TOTAL REMU', 1, 0, 'L');
+        $this->Cell(15, 7, '20530', 1, 0, 'L');
+        $this->Cell(15, 7, '19990', 1, 0, 'L');
+        $this->Cell(15, 7, 'AFP', 1, 0, 'L');
+        $this->Cell(15, 7, 'IPSS', 1, 0, 'L');
+        $this->Cell(15, 7, 'FONAVI', 1, 0, 'L');
+        $this->Ln();
+
+
+    }
+
+    // Page footer
+    function Footer()
+    {
+        // Position at 1.5 cm from bottom
+        $this->SetY(-15);
+        // Arial italic 8
+        $this->SetFont('Arial','I',8);
+        // Page number
+        $this->Cell(0,10,'Page '.$this->PageNo().'/{nb}',0,0,'C');
+    }
+    
+}
+
 class Impresion extends Controller
 {
 
@@ -97,10 +173,7 @@ class Impresion extends Controller
             $fechafinal[$t] = $row1['spdat2'];
             $t++;
         }
-        // #echo "Inicio: ". $fechainicio[0];
-        // #echo " Fin:". $fechafinal[count($fechafinal)-1];
-        //  FIN FECHAS GENERALES
-
+        
         $pdf = new PDF('L', 'mm', 'A4');
         $pdf->AliasNbPages();
         $pdf->SetFont('Arial', 'B', 8);

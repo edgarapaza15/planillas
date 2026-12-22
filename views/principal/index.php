@@ -6,13 +6,13 @@
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     background: #f0f2f5;
-    padding: 40px 20px;
     margin: 0;
   }
 
   .buscador-container {
     max-width: 420px;
-    margin: 0 auto;
+    margin: 2.5rem auto 0;
+    padding: 0 1.25rem;
   }
 
   .buscador-label {
@@ -185,6 +185,19 @@
           <div class="cell small-12 medium-4">
             <div class="card">
               <div class="card-divider">
+                <h3>Instrucciones:</h3>
+              </div>
+              <div class="card-section">
+                <p>1. En la caja de texto, escribir el nombre o apellido del trabajador que quieres ver.  Se mostrará un listado con las conincidencias que encuentre, y debe hacerle click al nombre deseado.</p>
+                <p>Aparecerá el nombre de la persona selecionada para ver e imprimir planilla</p>
+                <p>2. Es OBLIGATORIO ingresar la fecha de inicio y final del trajador buscar.  Este mostrará la planilla entre las fechas que elija y tambien los calculos de planilla solamente de las fechas especificadas.</p>
+
+              </div>
+            </div>
+          </div>
+          <div class="cell small-12 medium-4">
+            <div class="card">
+              <div class="card-divider">
                 Buscar personal
               </div>
               <div class="card-section">
@@ -206,25 +219,7 @@
                 </form>
               </div>
             </div>
-          </div>
-          <div class="cell small-12 medium-4">
-            <div class="card">
-              <div class="card-divider">
-                Lista de cargos
-              </div>
-              <div class="card-section">
-                <table>
-                  <tr>
-                    <th>Cargo</th>
-                    <td></td>
-                    <th></th>
-                  </tr>
-                </table>
-              </div>
-            </div>
             
-            <!-- Contenedor donde se mostrará la tabla (oculto inicialmente) -->
-            <div id="resultadoCargo" style="display:none; margin-top:10px;"></div>
           </div>
           <div class="cell small-12 medium-4">
             <div class="card">

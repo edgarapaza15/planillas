@@ -12,6 +12,7 @@
   <!-- Tipografía Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="<?php echo constant('URL'); ?>public/css/login.css">
+  <link rel="stylesheet" href="<?php echo constant('URL'); ?>public/css/fuentes.css">
 
   <style>
     :root {
@@ -29,6 +30,8 @@
       color: var(--text-dark);
       background-color: var(--bg-light);
       overflow-x: hidden;
+      min-height: 100vh;
+      margin: 0;
     }
 
     /* ================= HEADER ================= */
@@ -449,10 +452,17 @@
 
     /* ================= FOOTER ================= */
     .app-footer {
+      margin-top: auto;
+      flex: 0 0 auto;
+      width: 100%;
+      padding-top: 2.5rem;
+      background: transparent;
+    }
+
+    .footer-surface {
       background: #0f172a;
       color: rgba(255, 255, 255, 0.75);
       padding: 2.5rem 2.5rem 1.5rem;
-      margin-top: 3rem;
     }
 
     .footer-content {
@@ -522,7 +532,7 @@
     }
   </style>
 </head>
-<body>
+<body class="flex-container flex-dir-column">
 
   <!-- HEADER MODERNO (Mismos enlaces del menú original) -->
   <header class="modern-header">
@@ -570,6 +580,7 @@
 
 <!-- FOOTER INSTITUCIONAL -->
   <footer class="app-footer">
+    <div class="footer-surface">
     <div class="footer-content">
       <div class="footer-brand">
         <i class="fa-solid fa-landmark"></i>
@@ -582,6 +593,7 @@
     </div>
     <div class="footer-copy">
       © 2025 Dirección Regional de Transportes y Comunicaciones de Puno. Todos los derechos reservados.
+    </div>
     </div>
   </footer>
 
